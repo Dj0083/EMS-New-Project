@@ -1,0 +1,113 @@
+ .navbar {
+     position: sticky;
+     top: 0;
+     z-index: 1030;
+     min-height: 72px;
+     padding: 10px 24px;
+     background: linear-gradient(105deg, #153d5c 0%, #17617a 58%, #1b6270 100%) !important;
+     border-bottom: 1px solid rgba(255, 255, 255, .13);
+     box-shadow: 0 5px 22px rgba(8, 38, 54, .16);
+ }
+
+ .navbar-brand {
+     display: inline-flex;
+     align-items: center;
+     margin-right: 28px;
+     gap: 10px;
+     text-decoration: none;
+ }
+
+ .navbar-brand img {
+     display: block;
+     width: 238px;
+     max-height: 48px;
+     height: auto;
+     object-fit: contain;
+ }
+
+ .navbar-nav {
+     align-items: center;
+     gap: 2px;
+ }
+
+ .nav-item > .nav-link {
+     color: #e5f0f4;
+     font-size: 14px;
+     font-weight: 600;
+     border-radius: 8px;
+     padding: 10px 11px !important;
+     transition: color .2s ease, background-color .2s ease;
+     white-space: nowrap;
+ }
+
+ .nav-item > .nav-link:hover,
+ .nav-item > .nav-link.active {
+     color: #fff;
+     background: rgba(255, 255, 255, .14);
+ }
+
+ .nav-item > .nav-link::after {
+     display: none;
+ }
+
+ .navbar .dropdown-menu {
+     min-width: 210px;
+     margin-top: 10px;
+     padding: 8px;
+     border: 1px solid #e6edf3;
+     border-radius: 12px;
+     background: #fff;
+     box-shadow: 0 16px 38px rgba(15, 42, 67, 0.16);
+ }
+
+ .navbar .dropdown-item {
+     border-radius: 8px;
+     padding: 9px 12px;
+     color: #354a60;
+     font-size: 14px;
+     white-space: nowrap;
+ }
+
+ .navbar .dropdown-item:hover,
+ .navbar .dropdown_active {
+     color: #145c71;
+     background: #e8f4f5;
+ }
+
+ .navbar-toggler {
+     border: 1px solid rgba(255, 255, 255, .42);
+ }
+
+ .navbar-toggler-icon {
+     filter: brightness(0) invert(1);
+ }
+
+ @media (max-width: 991.98px) {
+     .navbar {
+         padding: 10px 16px;
+     }
+
+     .navbar-brand {
+         margin-right: auto;
+     }
+
+     .navbar-brand img {
+         width: 220px;
+     }
+
+     .navbar-collapse {
+         margin-top: 12px;
+         padding: 10px;
+         border-radius: 12px;
+         background: #124b63;
+     }
+
+     .navbar-nav {
+         align-items: stretch;
+     }
+
+     .nav-item > .nav-link {
+         width: 100%;
+         color: #e5f0f4;
+     }
+ }

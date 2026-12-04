@@ -1,0 +1,114 @@
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-size: cover; 
+    background-repeat: no-repeat; 
+    background-position: center; 
+    margin: 0; 
+    padding: 0;
+}
+
+.card {
+    background-color: #6983f9;
+    margin-top: 5%;
+    flex: auto;
+    flex-shrink: 0;
+    max-width: 50vh; 
+    background: transparent;
+    transition: transform 0.3s ease-in-out; /*  trans effect */
+    word-wrap: break-word;       /* breaking long words */
+    overflow-wrap: break-word;    
+    white-space: normal;         /* text wrap for next line */
+}
+.card-hover:hover {
+    transform: scale(1.05); /* Scaling anad card hover */
+    transition: transform 0.3s ease-in-out; /* Ensure smooth transition */
+}
+
+.scroll {
+    /* flex: 1; */
+    display: grid;
+    grid-template-columns: repeat(4, minmax(200px, 1fr)); /* 4 cards per row */
+    gap: 20px;
+    /* flex-wrap: nowrap; */
+    overflow-y: hidden; /* Hide vertical scrollbar */
+    /* white-space: nowrap;      */
+    padding-bottom: 50px; /* Add some padding to avoid overlapping with arrows */
+}
+
+.container {
+    text-align: center;
+    position: relative; /* Ensure arrows are positioned relative to this container */
+}
+
+.intro {
+    max-width: 1120px;
+    margin: 0 auto 28px;
+    padding: 34px 28px 30px;
+    border: 1px solid rgba(230, 233, 241, 0.95);
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(249, 246, 255, 0.96));
+    box-shadow: 0 12px 32px rgba(31, 31, 55, 0.07);
+    opacity: 0;
+    animation: fadeIn 1s ease-in-out forwards;
+}
+
+.intro h1 {
+    margin-bottom: 0.9rem;
+    color: #111827 !important;
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    line-height: 1.15;
+    opacity: 0;
+    animation: slideInTitle 1s ease-in-out forwards;
+    animation-delay: 0.5s;
+}
+
+.intro h1::after {
+    display: block;
+    width: 44px;
+    height: 3px;
+    margin: 14px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #176b82, #45a7b4);
+    content: "";
+}
+
+.intro h3 {
+    max-width: 780px;
+    margin: 0 auto;
+    color: #6f7890;
+    font-size: clamp(1rem, 1.7vw, 1.2rem);
+    font-weight: 400;
+    line-height: 1.75;
+    opacity: 0;
+    animation: slideInSubtitle 1s ease-in-out forwards;
+    animation-delay: 1s;
+}
+
+@media (max-width: 575.98px) {
+    .intro {
+        margin-bottom: 20px;
+        padding: 24px 18px;
+        border-radius: 14px;
+    }
+
+    .intro h3 {
+        line-height: 1.6;
+    }
+
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }    
+}
+
+@keyframes slideInTitle {
+    0% { transform: translateY(-50px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInSubtitle {
+    0% { transform: translateY(-50px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}

@@ -1,0 +1,16 @@
+@extends('layouts.portal')
+@section('title', 'Gallery')
+@section('content')
+<section class="page-intro"><div class="portal-container"><span class="portal-kicker">A look back</span><h1>Gallery</h1><p>Published event photographs and category artwork from the archive.</p></div></section>
+<section class="portal-section portal-container">
+    <form class="year-filter" method="GET" action="{{ route('portal.gallery') }}"><label for="gallery-year">Group by year</label><select id="gallery-year" name="year" onchange="this.form.submit()"><option value="">All years</option>@foreach($years as $option)<option value="{{ $option }}" @selected($year === $option)>{{ $option }}</option>@endforeach</select></form>
+    @if($photos->isNotEmpty())
+        @foreach($photos->groupBy('new_event_id') as $eventPhotos)
+            @php($galleryEvent = $eventPhotos->first()->event)
+            <section class="photo-group"><div class="section-heading"><div><span class="portal-kicker">{{ optional($galleryEvent->eventType)->event_type }} · {{ preg_match('/\b(?:19|20)\d{2}\b/', (string) $galleryEvent->start_date, $m) ? $m[0] : '' }}</span><h2><a href="{{ route('portal.event', $galleryEvent) }}">{{ $galleryEvent->event_name }}</a></h2></div><a class="section-link" href="{{ route('portal.event', $galleryEvent) }}">Event details <span>→</span></a></div><div class="gallery-grid">@foreach($eventPhotos as $photo)<figure class="gallery-photo"><img src="{{ asset($photo->path) }}" alt="{{ $photo->caption ?: $galleryEvent->event_name.' photo' }}" loading="lazy">@if($photo->caption)<figcaption>{{ $photo->caption }}</figcaption>@endif</figure>@endforeach</div></section>
+        @endforeach
+        @if($galleryEvents->isNotEmpty())<section class="photo-group"><div class="section-heading"><div><span class="portal-kicker">More from the archive</span><h2>Event category artwork</h2></div></div><div class="gallery-grid">@foreach($galleryEvents as $event)<a class="gallery-card" href="{{ route('portal.event', $event) }}"><img src="{{ asset($event->eventType->img_path) }}" alt="Artwork for {{ $event->event_name }}" loading="lazy"><span class="gallery-overlay"><small>{{ optional($event->eventType)->event_type }} · {{ preg_match('/\b(?:19|20)\d{2}\b/', (string) $event->start_date, $m) ? $m[0] : '' }}</small><strong>{{ $event->event_name }}</strong><span>View event →</span></span></a>@endforeach</div></section>@endif
+    @elseif($galleryEvents->isNotEmpty())<p class="gallery-fallback-note">Event photographs have not been uploaded for these events yet. Showing category artwork.</p><div class="gallery-grid">@foreach($galleryEvents as $event)<a class="gallery-card" href="{{ route('portal.event', $event) }}"><img src="{{ asset($event->eventType->img_path) }}" alt="Artwork for {{ $event->event_name }}" loading="lazy"><span class="gallery-overlay"><small>{{ optional($event->eventType)->event_type }} · {{ preg_match('/\b(?:19|20)\d{2}\b/', (string) $event->start_date, $m) ? $m[0] : '' }}</small><strong>{{ $event->event_name }}</strong><span>View event →</span></span></a>@endforeach</div>
+    @else<div class="portal-empty"><span>▧</span><h3>No gallery artwork is available</h3><p>There are no event category images to display for this selection yet.</p></div>@endif
+</section>
+@endsection

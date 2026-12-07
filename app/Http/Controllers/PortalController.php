@@ -91,8 +91,52 @@ class PortalController extends Controller
             ->where('event_instance_tasks.new_event_id', $event->id)
             ->pluck('employees.emp_name')
             ->filter()->unique()->values();
+        $tasks = DB::table('event_instance_tasks')
+            ->join('tasks', 'event_instance_tasks.tasks_id', '=', 'tasks.id')
+            ->leftJoin('assigned_emp', 'assigned_emp.task_id', '=', 'tasks.id')
+            ->leftJoin('employees', 'assigned_emp.emp_id', '=', 'employees.id')
+            ->leftJoin('instance_tasks_assign', function ($join) {
+                $join->on('instance_tasks_assign.event_instance_task_id', '=', 'event_instance_tasks.id')
+                    ->on('instance_tasks_assign.assigned_emp_id', '=', 'assigned_emp.id');
+            })
+            ->where('event_instance_tasks.new_event_id', $event->id)
+            ->select(
+                'event_instance_tasks.id as event_instance_task_id',
+                'tasks.task_name',
+                'event_instance_tasks.status as task_status',
+                'assigned_emp.id as assignment_id',
+                'employees.emp_name',
+                'instance_tasks_assign.status as assigned_status'
+            )
+            ->get()
+            ->groupBy('event_instance_task_id')
+            ->map(function ($rows) {
+                $first = $rows->first();
+                $employees = $rows->filter(fn ($row) => $row->assignment_id)
+                    ->map(function ($row) {
+                        return [
+                            'name' => $row->emp_name,
+                            'status' => in_array(strtolower((string) ($row->assigned_status ?: 'to do')), ['done', 'completed'], true)
+                                ? 'Done'
+                                : 'To do',
+                        ];
+                    })
+                    ->unique('name')
+                    ->values();
 
-        return view('portal.event', compact('event', 'participants', 'judges', 'photos'));
+                $overallStatus = in_array(strtolower((string) ($first->task_status ?: 'to do')), ['done', 'completed'], true)
+                    ? 'Done'
+                    : 'To do';
+
+                return (object) [
+                    'task_name' => $first->task_name,
+                    'status' => $overallStatus,
+                    'employees' => $employees,
+                ];
+            })
+            ->values();
+
+        return view('portal.event', compact('event', 'participants', 'judges', 'photos', 'tasks'));
     }
 
     public function participants(NewEvent $newEvent)

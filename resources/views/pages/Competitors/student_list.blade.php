@@ -79,8 +79,8 @@ Student List
                                 </div>
 
                                 <div class="mb-3">
-                                    <label for="com_incharge" class="form-label">Incharge</label>
-                                    <input type="text" name="com_incharge" id="com_incharge" class="form-control" required>
+                                    <label for="com_incharge" class="form-label">In-charge (optional)</label>
+                                    <input type="text" name="com_incharge" id="com_incharge" class="form-control">
                                 </div>
 
                                 <div class="mb-3">
@@ -99,13 +99,13 @@ Student List
                                 </div>-->
 
                                 <div class="mb-3">
-                                    <label for="com_email" class="form-label">Email</label>
-                                    <input type="email" name="com_email" id="com_email" class="form-control" required>
+                                    <label for="com_email" class="form-label">Email (optional)</label>
+                                    <input type="email" name="com_email" id="com_email" class="form-control">
                                 </div>
 
                                 <div class="mb-3">
-                                    <label for="com_contact" class="form-label">Contact</label>
-                                    <input type="tel" name="com_contact" id="com_contact" class="form-control" required>
+                                    <label for="com_contact" class="form-label">Contact (optional)</label>
+                                    <input type="tel" name="com_contact" id="com_contact" class="form-control">
                                 </div>
 
                                 <div class="mb-3">

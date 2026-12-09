@@ -46,7 +46,6 @@ Route::get('/events/{newEvent}', [PortalController::class, 'event'])
     ->whereNumber('newEvent')->name('portal.event');
 Route::get('/results', [PortalController::class, 'results'])->name('portal.results');
 Route::get('/gallery', [PortalController::class, 'gallery'])->name('portal.gallery');
-Route::get('/about', [PortalController::class, 'about'])->name('portal.about');
 Route::get('/contact', [PortalController::class, 'contact'])->name('portal.contact');
 Route::get('/login', [AuthController::class, 'userLoginForm'])->name('portal.login');
 Route::post('/login', [AuthController::class, 'userLogin'])->middleware('throttle:8,1')->name('portal.authenticate');

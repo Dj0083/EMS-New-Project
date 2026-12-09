@@ -12,7 +12,6 @@
                 <a class="{{ request()->routeIs('portal.events', 'portal.event', 'portal.participants') ? 'is-active' : '' }}" href="{{ route('portal.events') }}">Events</a>
                 <a class="{{ request()->routeIs('portal.results') ? 'is-active' : '' }}" href="{{ route('portal.results') }}">Winners</a>
                 <a class="{{ request()->routeIs('portal.gallery') ? 'is-active' : '' }}" href="{{ route('portal.gallery') }}">Gallery</a>
-                <a class="{{ request()->routeIs('portal.about') ? 'is-active' : '' }}" href="{{ route('portal.about') }}">About</a>
                 <a class="{{ request()->routeIs('portal.contact') ? 'is-active' : '' }}" href="{{ route('portal.contact') }}">Contact</a>
             </div>
             <div class="portal-menu-actions">

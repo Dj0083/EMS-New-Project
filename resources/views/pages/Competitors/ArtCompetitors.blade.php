@@ -84,8 +84,8 @@ Student List
                                     <input type="text" name="arcom_school" id="arcom_school" placeholder="Enter competitor school" class="form-control" required>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="arcom_incharge" class="form-label">Incharge</label>
-                                    <input type="text" name="arcom_incharge" id="arcom_incharge" placeholder="Enter Incharge" class="form-control" required>
+                                    <label for="arcom_incharge" class="form-label">School In-charge (optional)</label>
+                                    <input type="text" name="arcom_incharge" id="arcom_incharge" placeholder="Enter In-charge" class="form-control">
                                 </div>
                                 <div class="mb-3">
                                     <label for="arcom_place" class="form-label">Place</label>
@@ -100,12 +100,12 @@ Student List
                                     <input type="file" name="art_file" id="art_file" class="form-control" required>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="arcom_email" class="form-label">Email</label>
-                                    <input type="email" name="arcom_email" id="arcom_email" placeholder="Enter Email" class="form-control" required>
+                                    <label for="arcom_email" class="form-label">Email (optional)</label>
+                                    <input type="email" name="arcom_email" id="arcom_email" placeholder="Enter Email" class="form-control">
                                 </div>
                                 <div class="mb-3">
-                                    <label for="arcom_contact" class="form-label">Contact</label>
-                                    <input type="tel" name="arcom_contact" id="arcom_contact" placeholder="Enter Contact" class="form-control" required>
+                                    <label for="arcom_contact" class="form-label">Contact (optional)</label>
+                                    <input type="tel" name="arcom_contact" id="arcom_contact" placeholder="Enter Contact" class="form-control">
                                 </div>
                                 <div class="mb-3">
                                     <label for="arcom_year" class="form-label">Year</label>

@@ -1,13 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    --ems-primary: #176b82;
-    --ems-primary-dark: #123f56;
-    --ems-accent: #45a7b4;
-    --ems-text: #183342;
-    --ems-muted: #667b89;
-    --ems-border: #e0e8ec;
-    --ems-bg: #f4f7f8;
+    --ems-primary: #172554;
+    --ems-primary-dark: #172554;
+    --ems-accent: #2563eb;
+    --ems-soft-blue: #dbeafe;
+    --ems-text: #334155;
+    --ems-muted: #64748b;
+    --ems-border: #cbd5e1;
+    --ems-bg: #f1f5f9;
     --ems-card: #ffffff;
 }
 
@@ -24,7 +25,8 @@ body.app-page {
     margin: 0;
     color: var(--ems-text);
     background:
-        radial-gradient(circle at 85% 5%, rgba(23, 107, 130, 0.08), transparent 28rem),
+        radial-gradient(circle at 85% 5%, rgba(37, 99, 235, 0.12), transparent 30rem),
+        radial-gradient(circle at 8% 38%, rgba(219, 234, 254, 0.7), transparent 32rem),
         var(--ems-bg);
     font-family: 'Inter', 'Segoe UI', sans-serif;
 }
@@ -66,7 +68,7 @@ body.app-page {
     border: 1px solid var(--ems-border);
     border-radius: 16px;
     background: var(--ems-card);
-    box-shadow: 0 10px 30px rgba(31, 63, 87, 0.08);
+    box-shadow: 0 10px 30px rgba(23, 37, 84, 0.08);
 }
 
 .card {
@@ -87,7 +89,7 @@ body.app-page {
 
 .card-hover:hover {
     transform: translateY(-5px);
-    box-shadow: 0 16px 36px rgba(31, 63, 87, 0.14);
+    box-shadow: 0 16px 36px rgba(23, 37, 84, 0.14);
 }
 
 .btn,
@@ -158,7 +160,7 @@ input[type="reset"]:active {
 button:focus-visible,
 input:focus-visible,
 a:focus-visible {
-    outline: 3px solid rgba(32, 163, 158, .28);
+    outline: 3px solid rgba(37, 99, 235, .28);
     outline-offset: 2px;
 }
 
@@ -186,7 +188,7 @@ a:focus-visible {
 .btn-dark:hover {
     border-color: var(--ems-primary-dark);
     background: var(--ems-primary-dark);
-    box-shadow: 0 8px 18px rgba(18, 53, 91, .18);
+    box-shadow: 0 8px 18px rgba(23, 37, 84, .18);
 }
 
 .btn-secondary {
@@ -321,8 +323,8 @@ input:disabled {
 
 .form-control:focus,
 .form-select:focus {
-    border-color: #71b4c6;
-    box-shadow: 0 0 0 .22rem rgba(23, 107, 135, .12);
+    border-color: var(--ems-primary);
+    box-shadow: 0 0 0 .22rem rgba(37, 99, 235, .14);
 }
 
 .modal-content {
@@ -348,7 +350,7 @@ input:disabled {
 .table thead th {
     border-bottom-width: 1px;
     color: var(--ems-primary-dark);
-    background: #eef5f8;
+    background: var(--ems-soft-blue);
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: .04em;
@@ -359,7 +361,7 @@ input:disabled {
 }
 
 .table tbody tr:hover {
-    background: #f7fafc;
+    background: #f8fafc;
 }
 
 .dataTables_wrapper {
@@ -376,8 +378,8 @@ input:disabled {
 .auth-page {
     margin: 0;
     background:
-        radial-gradient(circle at 15% 20%, rgba(32, 163, 158, .12), transparent 24rem),
-        linear-gradient(135deg, #edf5f8 0%, #f8fafb 100%);
+        radial-gradient(circle at 15% 20%, rgba(37, 99, 235, .12), transparent 24rem),
+        linear-gradient(135deg, #dbeafe 0%, #f1f5f9 100%);
     font-family: 'Inter', 'Segoe UI', sans-serif;
 }
 
@@ -403,7 +405,7 @@ input:disabled {
 
 .auth-page .left-box {
     min-height: 420px;
-    background: linear-gradient(135deg, #eef7f8, #e3f0f4);
+    background: linear-gradient(135deg, #dbeafe, #f1f5f9);
 }
 
 .auth-page .right-box {
@@ -416,7 +418,7 @@ input:disabled {
 }
 
 .auth-page .form-control {
-    background: #f7fafb;
+    background: #f8fafc;
 }
 
 @media (max-width: 767.98px) {

@@ -9,12 +9,14 @@ body {
 }
 
 .card {
-    background-color: #6983f9;
-    margin-top: 5%;
-    flex: auto;
-    flex-shrink: 0;
-    max-width: 50vh; 
-    background: transparent;
+    margin-top: 0;
+    flex: 1 1 300px;
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid #dbeafe;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 18px 42px rgba(23, 37, 84, 0.12);
     transition: transform 0.3s ease-in-out; /*  trans effect */
     word-wrap: break-word;       /* breaking long words */
     overflow-wrap: break-word;    
@@ -42,20 +44,38 @@ body {
 }
 
 .intro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     max-width: 1120px;
     margin: 0 auto 28px;
     padding: 34px 28px 30px;
-    border: 1px solid rgba(230, 233, 241, 0.95);
+    border: 1px solid rgba(147, 197, 253, 0.35);
     border-radius: 18px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(249, 246, 255, 0.96));
-    box-shadow: 0 12px 32px rgba(31, 31, 55, 0.07);
+    background:
+        radial-gradient(circle at 88% 18%, rgba(96, 165, 250, 0.34), transparent 25rem),
+        linear-gradient(130deg, #172554 0%, #1e3a8a 64%, #2563eb 100%);
+    box-shadow: 0 20px 46px rgba(23, 37, 84, 0.2);
     opacity: 0;
     animation: fadeIn 1s ease-in-out forwards;
 }
 
+.intro::before {
+    position: absolute;
+    z-index: -1;
+    top: -150px;
+    right: -100px;
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(219, 234, 254, 0.2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(219, 234, 254, 0.05), 0 0 0 75px rgba(219, 234, 254, 0.04);
+    content: "";
+}
+
 .intro h1 {
     margin-bottom: 0.9rem;
-    color: #111827 !important;
+    color: #fff !important;
     font-size: clamp(2rem, 4vw, 2.7rem);
     line-height: 1.15;
     opacity: 0;
@@ -69,14 +89,14 @@ body {
     height: 3px;
     margin: 14px auto 0;
     border-radius: 999px;
-    background: linear-gradient(90deg, #176b82, #45a7b4);
+    background: linear-gradient(90deg, #93c5fd, #dbeafe);
     content: "";
 }
 
 .intro h3 {
     max-width: 780px;
     margin: 0 auto;
-    color: #6f7890;
+    color: #dbeafe;
     font-size: clamp(1rem, 1.7vw, 1.2rem);
     font-weight: 400;
     line-height: 1.75;

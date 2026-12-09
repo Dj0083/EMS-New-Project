@@ -4,9 +4,9 @@
      z-index: 1030;
      min-height: 72px;
      padding: 10px 24px;
-     background: linear-gradient(105deg, #153d5c 0%, #17617a 58%, #1b6270 100%) !important;
-     border-bottom: 1px solid rgba(255, 255, 255, .13);
-     box-shadow: 0 5px 22px rgba(8, 38, 54, .16);
+     background: linear-gradient(105deg, #172554 0%, #1e3a8a 58%, #2563eb 100%) !important;
+     border-bottom: 1px solid rgba(255, 255, 255, .16);
+     box-shadow: 0 5px 22px rgba(23, 37, 84, .18);
  }
 
  .navbar-brand {
@@ -54,7 +54,7 @@
      min-width: 210px;
      margin-top: 10px;
      padding: 8px;
-     border: 1px solid #e6edf3;
+     border: 1px solid #dbeafe;
      border-radius: 12px;
      background: #fff;
      box-shadow: 0 16px 38px rgba(15, 42, 67, 0.16);
@@ -63,15 +63,15 @@
  .navbar .dropdown-item {
      border-radius: 8px;
      padding: 9px 12px;
-     color: #354a60;
+     color: #334155;
      font-size: 14px;
      white-space: nowrap;
  }
 
  .navbar .dropdown-item:hover,
  .navbar .dropdown_active {
-     color: #145c71;
-     background: #e8f4f5;
+     color: #172554;
+     background: #dbeafe;
  }
 
  .navbar-toggler {
@@ -99,7 +99,7 @@
          margin-top: 12px;
          padding: 10px;
          border-radius: 12px;
-         background: #124b63;
+         background: #172554;
      }
 
      .navbar-nav {

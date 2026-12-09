@@ -191,11 +191,6 @@ class PortalController extends Controller
         return view('portal.gallery', compact('galleryEvents', 'photos', 'years', 'year'));
     }
 
-    public function about()
-    {
-        return view('portal.about');
-    }
-
     public function contact()
     {
         return view('portal.contact');

@@ -15,7 +15,7 @@
         <p class="event-updated">{{ optional($event->updated_at)->format('d M Y · H:i') ? 'Updated '.$event->updated_at->format('d M Y · H:i') : '' }}</p>
     </div>
 </section>
-<nav class="event-subnav"><div class="portal-container"><a class="is-active" href="#overview">Overview</a><a href="#participants">Participants</a><a href="#team">Judges &amp; team</a><a href="#tasks">Tasks</a><a href="#results">Results</a><a href="#gallery">Gallery</a></div></nav>
+<nav class="event-subnav"><div class="portal-container"><a class="is-active" href="#overview">Overview</a><a href="#participants">Participants</a><a href="#team">Judges &amp; team</a><a href="#results">Results</a><a href="#gallery">Gallery</a></div></nav>
 <div class="portal-container event-detail-layout" id="overview">
     <div class="event-detail-main">
         <section class="detail-card"><span class="portal-kicker">About this event</span><h2>{{ $event->event_name }}</h2>
@@ -26,35 +26,6 @@
         </section>
         <section class="detail-card" id="team"><span class="portal-kicker">People making it happen</span><h2>Judges &amp; event team</h2>
             @if($judges->isNotEmpty())<div class="team-chips">@foreach($judges as $judge)<span class="team-chip">♙ {{ $judge }}</span>@endforeach</div>@else<p class="muted-copy">The event team has not been published yet.</p>@endif
-        </section>
-        <section class="detail-card" id="tasks">
-            <div class="detail-card-heading">
-                <div><span class="portal-kicker">Event work plan</span><h2>Task list</h2></div>
-            </div>
-            @if($tasks->isNotEmpty())
-                <div class="public-task-table">
-                    <div class="public-task-head">
-                        <span>Task</span>
-                        <span>Assigned employee(s)</span>
-                        <span>Status</span>
-                    </div>
-                    @foreach($tasks as $task)
-                        <div class="public-task-row">
-                            <strong>{{ $task->task_name }}</strong>
-                            <div class="public-task-employees">
-                                @forelse($task->employees as $employee)
-                                    <span>{{ $employee['name'] }}</span>
-                                @empty
-                                    <span class="muted-copy">Not assigned</span>
-                                @endforelse
-                            </div>
-                            <span class="public-task-status {{ $task->status === 'Done' ? 'public-task-status-done' : 'public-task-status-todo' }}">{{ $task->status }}</span>
-                        </div>
-                    @endforeach
-                </div>
-            @else
-                <p class="muted-copy">No tasks have been added for this event.</p>
-            @endif
         </section>
         <section class="detail-card" id="gallery"><div class="detail-card-heading"><div><span class="portal-kicker">Event gallery</span><h2>Event imagery</h2></div><a class="section-link" href="{{ route('portal.gallery', ['year' => preg_match('/\b(?:19|20)\d{2}\b/', (string) $event->start_date, $m) ? $m[0] : '']) }}">Browse gallery <span>→</span></a></div>
             @if($photos->isNotEmpty())<div class="event-photo-grid">@foreach($photos as $photo)<figure><img src="{{ asset($photo->path) }}" alt="{{ $photo->caption ?: $event->event_name.' photo' }}">@if($photo->caption)<figcaption>{{ $photo->caption }}</figcaption>@endif</figure>@endforeach</div>

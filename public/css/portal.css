@@ -230,16 +230,6 @@ a{color:inherit;text-decoration:none}
 .account-card .portal-button{justify-self:start;margin-top:8px}
 .account-card .field-error{margin:0}
 .account-status{grid-column:1/-1;padding:12px 15px;border:1px solid #b9f0da;border-radius:11px;background:#ebfff6;color:#087452;font-size:12px;font-weight:700}
-.public-task-table{overflow:hidden;border:1px solid #edf0f5;border-radius:12px}
-.public-task-head,.public-task-row{display:grid;grid-template-columns:minmax(170px,1.2fr) minmax(150px,1fr) 74px;align-items:center;gap:12px;padding:11px 12px}
-.public-task-head{background:#f2f4ff;color:#73798a;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.public-task-row{border-top:1px solid #edf0f5;font-size:11px}
-.public-task-row strong{color:#282d3f;font-size:11px}
-.public-task-employees{display:flex;flex-wrap:wrap;gap:5px;color:#586176}
-.public-task-employees span{padding:4px 7px;border-radius:999px;background:#f1f3fa;font-size:9px}
-.public-task-status{justify-self:start;padding:5px 8px;border-radius:999px;font-size:9px;font-weight:800}
-.public-task-status-done{background:#dbf7ed;color:#087452}
-.public-task-status-todo{background:#fff2b8;color:#805800}
 .portal-footer{margin-top:auto;background:#1b2345;color:#c7d7dd}
 .portal-footer-inner{width:min(1180px,calc(100% - 48px));margin:auto;display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:24px 0}
 .portal-brand-footer .portal-brand-copy strong{color:#fff}.portal-brand-footer .portal-brand-copy small{color:#c6c9f5}

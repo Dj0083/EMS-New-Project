@@ -54,13 +54,21 @@
                             setTimeout(function() {
                                 location.reload();
                             }, 1500);
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Unable to delete event',
+                                text: response.message || 'The event could not be deleted.',
+                            });
                         }
                     },
-                    error: function() {
+                    error: function(xhr) {
                         Swal.fire({
                             icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
+                            title: 'Unable to delete event',
+                            text: xhr.responseJSON && xhr.responseJSON.message
+                                ? xhr.responseJSON.message
+                                : 'The event could not be deleted. Please try again.',
                         });
                     }
                 });

@@ -15,6 +15,7 @@ use App\Models\InstanceTasksAssign;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
 
 use Illuminate\Support\Facades\Log;
@@ -761,7 +762,31 @@ class AnnualEventController extends Controller
             return response()->json(['success' => false, 'message' => 'Event not found.']);
         }
 
-        $event->delete();
+        DB::transaction(function () use ($event) {
+            $eventTaskIds = DB::table('event_instance_tasks')
+                ->where('new_event_id', $event->id)
+                ->pluck('id');
+
+            if ($eventTaskIds->isNotEmpty()) {
+                if (Schema::hasTable('instance_tasks_assign') && Schema::hasColumn('instance_tasks_assign', 'event_instance_task_id')) {
+                    DB::table('instance_tasks_assign')
+                        ->whereIn('event_instance_task_id', $eventTaskIds)
+                        ->delete();
+                }
+
+                if (Schema::hasTable('assigned_emp') && Schema::hasColumn('assigned_emp', 'task_id')) {
+                    DB::table('assigned_emp')
+                        ->whereIn('task_id', $eventTaskIds)
+                        ->delete();
+                }
+
+                DB::table('event_instance_tasks')
+                    ->whereIn('id', $eventTaskIds)
+                    ->delete();
+            }
+
+            $event->delete();
+        });
 
         return response()->json(['success' => true, 'message' => 'Event deleted successfully.']);
     }

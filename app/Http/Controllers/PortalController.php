@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\EventType;
 use App\Models\EventGallery;
 use App\Models\NewEvent;
+use App\Models\CompetitionJudge;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -89,8 +90,32 @@ class PortalController extends Controller
             ->join('event_instance_tasks', 'assigned_emp.task_id', '=', 'event_instance_tasks.id')
             ->join('employees', 'assigned_emp.emp_id', '=', 'employees.id')
             ->where('event_instance_tasks.new_event_id', $event->id)
-            ->pluck('employees.emp_name')
-            ->filter()->unique()->values();
+            ->pluck('employees.emp_name');
+
+        if (Schema::hasTable('competition_judges')) {
+            $manualJudges = CompetitionJudge::where('competition_type', 'event')
+                ->where('new_event_id', $event->id)
+                ->pluck('judge_name');
+
+            $category = mb_strtolower((string) optional($event->eventType)->event_type);
+            $competitionYear = $this->eventYear($event);
+            $competitionType = str_contains($category, 'rocket')
+                ? 'water_rocket'
+                : (str_contains($category, 'art') ? 'art_competition' : null);
+
+            if ($competitionType && $competitionYear) {
+                $manualJudges = $manualJudges->merge(
+                    CompetitionJudge::where('competition_type', $competitionType)
+                        ->where('competition_year', $competitionYear)
+                        ->pluck('judge_name')
+                );
+            }
+
+            $judges = $judges->merge($manualJudges);
+        }
+
+        $judges = $judges->filter()->unique()->sort()->values();
+
         return view('portal.event', compact('event', 'participants', 'judges', 'photos'));
     }
 

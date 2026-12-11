@@ -89,7 +89,7 @@ Event Details
                     data-id="{{ $runnigEvent->id }}">
                     <i class="bi bi-database-add"></i> Edit
                 </button>
-                <a href="{{ route('admin.events.gallery.index', $runnigEvent->id) }}" class="btn btn-outline-primary btn-sm">Manage gallery</a>
+                <a href="{{ route('admin.events.gallery.index', $runnigEvent->id) }}" class="btn btn-outline-primary btn-sm">Manage event</a>
 
             </div>
             @if ($runnigEvent->active_status !== 'completed')

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Manage event gallery')
+@section('title', 'Manage event')
 @push('css')<link rel="stylesheet" href="{{ asset('css/portal.css') }}">@endpush
 @section('content')
 @php
@@ -9,7 +9,7 @@
 @endphp
 <div class="portal-container" style="padding-top:42px;padding-bottom:56px">
     <a class="section-link" href="{{ $backUrl }}">← Back to event</a>
-    <div class="section-heading" style="margin-top:18px"><div><span class="portal-kicker">Admin · Event media</span><h1 style="font-size:34px;font-weight:800;letter-spacing:-.05em">{{ $event->event_name }}</h1><p style="margin:8px 0 0;color:var(--portal-muted);font-size:12px">Add or remove photographs shown on the public event page and gallery.</p></div><a class="section-link" href="{{ route('portal.event', $event) }}" target="_blank" rel="noopener">Preview visitor page ↗</a></div>
+    <div class="section-heading" style="margin-top:18px"><div><span class="portal-kicker">Admin · Event management</span><h1 style="font-size:34px;font-weight:800;letter-spacing:-.05em">{{ $event->event_name }}</h1><p style="margin:8px 0 0;color:var(--portal-muted);font-size:12px">Manage the event details, judge list, and public gallery.</p></div><a class="section-link" href="{{ route('portal.event', $event) }}" target="_blank" rel="noopener">Preview visitor page ↗</a></div>
 
     @if(session('status'))<div class="account-status" style="margin-bottom:16px">{{ session('status') }}</div>@endif
     @if($errors->any())<div class="form-alert" role="alert">{{ $errors->first() }}</div>@endif
@@ -38,5 +38,15 @@
             </form>
         </div>
     </div>
+
+    @include('partials.competition_judges', [
+        'competitionType' => 'event',
+        'competitionKey' => $event->id,
+        'competitionLabel' => $event->event_name,
+    ])
 </div>
 @endsection
+
+@push('js')
+@include('jQuery.competition_judges_jQ')
+@endpush

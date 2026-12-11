@@ -26,6 +26,7 @@ use App\Http\Controllers\PdfController;
 use App\Http\Controllers\PrizesController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\EventGalleryController;
+use App\Http\Controllers\CompetitionJudgeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -82,6 +83,9 @@ Route::get('/admin/events/{newEvent}/gallery', [EventGalleryController::class, '
 Route::post('/admin/events/{newEvent}/gallery', [EventGalleryController::class, 'store'])->name('admin.events.gallery.store');
 Route::put('/admin/events/{newEvent}/details', [EventGalleryController::class, 'updateDetails'])->name('admin.events.details.update');
 Route::delete('/admin/events/{newEvent}/gallery/{photo}', [EventGalleryController::class, 'destroy'])->name('admin.events.gallery.destroy');
+Route::get('/admin/competition-judges', [CompetitionJudgeController::class, 'index'])->name('admin.competition-judges.index');
+Route::post('/admin/competition-judges', [CompetitionJudgeController::class, 'store'])->name('admin.competition-judges.store');
+Route::delete('/admin/competition-judges/{judgeId}', [CompetitionJudgeController::class, 'destroy'])->name('admin.competition-judges.destroy');
 
 
 /*-- ANNUAL EVENT INSTANCES --*/

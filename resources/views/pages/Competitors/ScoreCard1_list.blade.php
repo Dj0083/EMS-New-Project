@@ -400,10 +400,19 @@
         </table>
     </div>
 
+    <div class="mt-4" id="competitionJudgesPanel">
+        @include('partials.competition_judges', [
+            'competitionType' => 'water_rocket',
+            'competitionKey' => $defaultYear,
+            'competitionLabel' => 'the Water Rocket Competition',
+        ])
+    </div>
+
 </div>
 @endsection
 
 @push('js')
+@include('jQuery.competition_judges_jQ')
 <script>
     $(document).ready(function() {
 
@@ -477,6 +486,7 @@
 
         $('#yearFilter').change(function() {
             let year = $(this).val();
+            $('#judge-year-water_rocket').val(year || @json($defaultYear)).trigger('change');
             $.ajax({
                 url: "{{ route('scorecard1.filter') }}",
                 type: 'GET',

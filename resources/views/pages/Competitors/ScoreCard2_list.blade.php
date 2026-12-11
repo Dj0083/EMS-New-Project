@@ -335,14 +335,24 @@
             </table>
         </div>
     </div>
+
+    <div class="mt-4" id="competitionJudgesPanel">
+        @include('partials.competition_judges', [
+            'competitionType' => 'art_competition',
+            'competitionKey' => $defaultYear,
+            'competitionLabel' => 'the Art Competition',
+        ])
+    </div>
 </div>
 @endsection
 
 @push('js')
+@include('jQuery.competition_judges_jQ')
 <script>
     $(document).ready(function() {
         $('#yearFilter').change(function() {
             let year = $(this).val();
+            $('#judge-year-art_competition').val(year || @json($defaultYear)).trigger('change');
 
             $.ajax({
                 url: "{{ route('scorecard2.filter') }}",

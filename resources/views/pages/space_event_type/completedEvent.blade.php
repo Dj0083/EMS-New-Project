@@ -92,7 +92,7 @@
     <br/>
 
     <div class="container justify-content-end mb-3">
-        <a href="{{ route('admin.events.gallery.index', $completedEvent->id) }}" class="btn btn-outline-primary btn-sm">Manage event</a>
+        <a href="{{ route('admin.events.gallery.index', $completedEvent->id) }}" class="btn btn-outline-primary btn-sm">Manage gallery</a>
     </div>
 
     <div class="container">

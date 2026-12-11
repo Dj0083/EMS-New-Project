@@ -46,12 +46,13 @@
                     _token: '{{ csrf_token() }}'
                 },
                 success: function(response) {
-                    $("#competitor_id").val(response.id); // hidden field
-                    $("#edit_competitor_id").val(response.Competitor_no);
+                    $("#edit_competitor_record_id").val(response.id);
                     $("#edit_competitor_name").val(response.Name);
                     $("#edit_competitor_school").val(response.School);
                     $("#edit_competitor_incharge").val(response.Incharge);
-
+                    $("#edit_competitor_attempt_1").val(response.Attempt_1);
+                    $("#edit_competitor_attempt_2").val(response.Attempt_2);
+                    $("#edit_competitor_year").val(response.Year);
                 },
             });
         });
@@ -94,6 +95,9 @@
                 contentType: false,
                 processData: false,
                 dataType: 'json',
+                headers: {
+                    Accept: 'application/json'
+                },
                 success: function(response) {
                     if (response.success) {
                         Swal.fire(response.title,
@@ -110,6 +114,18 @@
                             response.type
                         )
                     }
+                    $("#edit_competitor_btn").text('Update');
+                },
+                error: function(xhr) {
+                    const response = xhr.responseJSON ?? {};
+                    const validationMessage = response.errors
+                        ? Object.values(response.errors).flat()[0]
+                        : null;
+                    Swal.fire(
+                        response.title ?? 'Error',
+                        response.message ?? validationMessage ?? 'Could not update competitor.',
+                        response.type ?? 'error'
+                    );
                     $("#edit_competitor_btn").text('Update');
                 }
 

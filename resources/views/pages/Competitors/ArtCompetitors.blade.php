@@ -38,9 +38,10 @@ Student List
     <a href="{{ route('artcomcriteria.index') }}" class="btn btn-primary">
         <i class='bx bx-list-plus'></i> Add Criteria
     </a>
+    <a href="{{ route('scorecard2.index') }}#competitionJudgesPanel" class="btn btn-primary">
+        <i class='bx bx-user-check' aria-hidden="true"></i> Manage Judges
+    </a>
 </div>
-
-
 
 <div class="container-fluid p-3 mb-3" style="min-height: 80vh;">
     <div class="row">
@@ -192,6 +193,7 @@ Student List
         </div>
 
     </div>
+
 </div>
 @endsection
 

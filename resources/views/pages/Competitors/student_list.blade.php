@@ -26,9 +26,10 @@ Student List
     <a href="{{ route('artcomcriteria.index') }}" class="btn btn-primary">
         <i class='bx bx-list-plus'></i> Add Criteria
     </a>
+    <a href="{{ route('scorecard1.index') }}#competitionJudgesPanel" class="btn btn-primary">
+        <i class='bx bx-user-check' aria-hidden="true"></i> Manage Judges
+    </a>
 </div>
-
-
 
 <div class="container-fluid p-3 mb-3" style="min-height: 80vh;">
     <div class="row">
@@ -147,12 +148,7 @@ Student List
                     <form action="#" method="post" id="edit_competitor_form" enctype="multipart/form-data">
                         @csrf
                         <div class="modal-body p-4 bg-light">
-                            <div class="col-lg">
-                                <label for="edit_cometitor_id">Competitor ID</label>
-                                <input type="text" name="com_id" id="competitor_id" hidden="true">
-                                <input type="text" name="edit_competitor_id" id="edit_competitor_id" class="form-control"
-                                    placeholder="Enter Competitor no" required>
-                            </div>
+                            <input type="hidden" name="com_id" id="edit_competitor_record_id">
                             <div class="col-lg">
                                 <label for="edit_competitor_name">Competitor Name</label>
                                 <input type="text" name="edit_competitor_name" id="edit_competitor_name"
@@ -164,9 +160,24 @@ Student List
                                     class="form-control" placeholder="Enter competitor school" required>
                             </div>
                             <div class="col-lg">
-                                <label for="edit_competitor_incharge">Competitor Incharge</label>
+                                <label for="edit_competitor_incharge">Competitor In-charge</label>
                                 <input type="text" name="edit_competitor_incharge" id="edit_competitor_incharge"
-                                    class="form-control" placeholder="Enter competitor incharge" required>
+                                    class="form-control" placeholder="Enter competitor in-charge">
+                            </div>
+                            <div class="col-lg">
+                                <label for="edit_competitor_attempt_1">Attempt 1 (m)</label>
+                                <input type="number" step="0.01" min="0" name="edit_competitor_attempt_1"
+                                    id="edit_competitor_attempt_1" class="form-control" required>
+                            </div>
+                            <div class="col-lg">
+                                <label for="edit_competitor_attempt_2">Attempt 2 (m)</label>
+                                <input type="number" step="0.01" min="0" name="edit_competitor_attempt_2"
+                                    id="edit_competitor_attempt_2" class="form-control" required>
+                            </div>
+                            <div class="col-lg">
+                                <label for="edit_competitor_year">Year</label>
+                                <input type="number" min="2025" name="edit_competitor_year"
+                                    id="edit_competitor_year" class="form-control" required>
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -179,6 +190,7 @@ Student List
         </div>
 
     </div>
+
 </div>
 @endsection
 

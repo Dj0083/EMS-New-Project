@@ -140,38 +140,42 @@ class StudentController extends Controller
      */
     public function update(Request $request)
     {
-        $id = $request->com_id; // hidden field in modal
-        $com_id = $request->edit_competitor_id;
-        $com_name = $request->edit_competitor_name;
-        $com_school = $request->edit_competitor_school;
-        $com_incharge = $request->edit_competitor_incharge;
+        $student = Student::findOrFail($request->input('com_id'));
+        $validated = $request->validate([
+            'edit_competitor_name' => 'required|string|max:255',
+            'edit_competitor_school' => 'required|string|max:255',
+            'edit_competitor_incharge' => 'nullable|string|max:255',
+            'edit_competitor_attempt_1' => 'required|numeric|min:0',
+            'edit_competitor_attempt_2' => 'required|numeric|min:0',
+            'edit_competitor_year' => 'required|integer|min:2025',
+        ]);
 
-        //Check for duplicates (Competitor_no + Name + School)
-        $existingData = Student::where('Competitor_no', $com_id)
-            ->where('Name', $com_name)
-            ->where('School', $com_school)
-            ->where('Incharge', $com_incharge)
-            // ->where('id', '!=', $id) // exclude current record
-            ->first();
+        $duplicate = Student::where('Competitor_no', $student->Competitor_no)
+            ->where('Year', $validated['edit_competitor_year'])
+            ->where('id', '!=', $student->id)
+            ->exists();
 
-        if ($existingData) {
+        if ($duplicate) {
             return response()->json([
                 'success' => false,
-                'message' => 'This competitor already exists in the database',
-                'title'   => 'Found Duplicate',
+                'message' => 'This competitor ID is already used for that year.',
+                'title'   => 'Duplicate Found',
                 'type'    => 'info'
-            ]);
+            ], 409);
         }
 
-        //Prepare update data
-        $update_data = [
-            'Competitor_no' => $com_id,
-            'Name'          => $com_name,
-            'School'        => $com_school,
-            'Incharge'      => $com_incharge,
-        ];
+        $attempt1 = (float) $validated['edit_competitor_attempt_1'];
+        $attempt2 = (float) $validated['edit_competitor_attempt_2'];
 
-        Student::find($id)->update($update_data);
+        $student->update([
+            'Name' => $validated['edit_competitor_name'],
+            'School' => $validated['edit_competitor_school'],
+            'Incharge' => $validated['edit_competitor_incharge'] ?? null,
+            'Attempt_1' => $attempt1,
+            'Attempt_2' => $attempt2,
+            'Average' => ($attempt1 + $attempt2) / 2,
+            'Year' => $validated['edit_competitor_year'],
+        ]);
 
         return response()->json([
             'success' => true,

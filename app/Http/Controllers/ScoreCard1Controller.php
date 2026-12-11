@@ -28,8 +28,8 @@ class ScoreCard1Controller extends Controller
         // Fetch prizes from Prizes table for the year
         $prizes = Prizes::where('Year', $defaultYear)->get()->keyBy('Position');
 
-        // ✅ Sort participants by average ascending (lowest avg = best)
-        $sorted = $participants->sortBy('average')->values();
+        // The longest average distance ranks first.
+        $sorted = $participants->sortByDesc('average')->values();
 
         // Assign place and prize
         foreach ($sorted as $index => $p) {
@@ -43,8 +43,8 @@ class ScoreCard1Controller extends Controller
         $secondPlace = $sorted[1] ?? null;
         $thirdPlace  = $sorted[2] ?? null;
 
-        // Best Shooter: participant with min distance from either attempt
-        $bestShooter = $participants->sortBy(fn($p) => min((float)$p->Attempt_1, (float)$p->Attempt_2))->first();
+        // Best Shooter is the participant with the longest individual attempt.
+        $bestShooter = $participants->sortByDesc(fn($p) => max((float)$p->Attempt_1, (float)$p->Attempt_2))->first();
 
         return view('pages.Competitors.ScoreCard1_list', [
             'participants' => $sorted,
@@ -72,8 +72,8 @@ class ScoreCard1Controller extends Controller
         // Fetch prizes
         $prizes = Prizes::where('Year', $year)->get()->keyBy('Position');
 
-        // Sort by average ascending (lowest avg = 1st place)
-        $sorted = $participants->sortBy('average')->values();
+        // The longest average distance ranks first.
+        $sorted = $participants->sortByDesc('average')->values();
 
         // Assign place and prize for all participants
         foreach ($sorted as $index => $p) {
@@ -87,8 +87,8 @@ class ScoreCard1Controller extends Controller
         $secondPlace = $sorted[1] ?? null;
         $thirdPlace  = $sorted[2] ?? null;
 
-        // Best Shooter: participant with minimum distance from either attempt
-        $bestShooter = $participants->sortBy(fn($p) => min((float)$p->Attempt_1, (float)$p->Attempt_2))->first();
+        // Best Shooter is the participant with the longest individual attempt.
+        $bestShooter = $participants->sortByDesc(fn($p) => max((float)$p->Attempt_1, (float)$p->Attempt_2))->first();
 
         return response()->json([
             'participants' => $sorted,    // all participants

@@ -4,7 +4,6 @@
 @endphp
 <article class="event-card">
     <a class="event-card-media" href="{{ route('portal.event', $event) }}" @if($eventImage) style="background-image:linear-gradient(180deg,rgba(12,17,35,.02),rgba(12,17,35,.28)),url('{{ asset($eventImage) }}')" @endif aria-label="View {{ $event->event_name }}">
-        @unless($eventImage)<span class="event-card-placeholder">✦</span>@endunless
         <span class="event-status status-{{ $cardStatus }}">{{ ucfirst($cardStatus) }}</span>
     </a>
     <div class="event-card-content">

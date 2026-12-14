@@ -27,7 +27,7 @@
 <section class="portal-section portal-container">
     <div class="section-heading"><div><span class="portal-kicker">What’s happening</span><h2>Current events</h2></div><a class="section-link" href="{{ route('portal.events', ['status' => 'running']) }}">All events <span>→</span></a></div>
     @if($current->isNotEmpty())<div class="event-grid">@foreach($current as $event)@include('components.portal-event-card', ['event' => $event])@endforeach</div>
-    @else<div class="portal-empty"><span>✦</span><h3>Nothing underway right now</h3><p>Browse the archive or check back for the next event.</p><a href="{{ route('portal.events') }}">Explore all events →</a></div>@endif
+    @else<div class="portal-empty"><h3>Nothing underway right now</h3><p>Browse the archive or check back for the next event.</p><a href="{{ route('portal.events') }}">Explore all events →</a></div>@endif
 </section>
 
 <section class="portal-section portal-section-soft">
@@ -40,15 +40,15 @@
 
 <section class="portal-section portal-container">
     <div class="section-heading"><div><span class="portal-kicker">Celebrating achievement</span><h2>Recent results</h2></div><a class="section-link" href="{{ route('portal.results') }}">All winners <span>→</span></a></div>
-    @if($recentResults->isNotEmpty())<div class="results-events">@foreach($recentResults as $event)<article class="results-event"><div class="results-event-head"><div><span class="portal-kicker">{{ optional($event->eventType)->event_type ?? 'Competition' }} · {{ $event->start_date }}</span><h2><a href="{{ route('portal.event', $event) }}">{{ $event->event_name }}</a></h2></div><span class="result-trophy">✦</span></div><div class="result-list">@foreach($event->public_results as $participant)<div><span class="result-place">{{ $participant['place'] }}</span><span><strong>{{ $participant['name'] }}</strong><small>{{ $participant['school'] ?: 'School not listed' }}</small></span><b>{{ $participant['award'] ?: 'Place '.$participant['place'] }}</b></div>@endforeach</div></article>@endforeach</div>
-    @else<div class="portal-empty"><span>✧</span><h3>Results will appear here</h3><p>Published placements are shared after competitions conclude.</p></div>@endif
+    @if($recentResults->isNotEmpty())<div class="results-events">@foreach($recentResults as $event)<article class="results-event"><div class="results-event-head"><div><span class="portal-kicker">{{ optional($event->eventType)->event_type ?? 'Competition' }} · {{ $event->start_date }}</span><h2><a href="{{ route('portal.event', $event) }}">{{ $event->event_name }}</a></h2></div></div><div class="result-list">@foreach($event->public_results as $participant)<div><span class="result-place">{{ $participant['place'] }}</span><span><strong>{{ $participant['name'] }}</strong><small>{{ $participant['school'] ?: 'School not listed' }}</small></span><b>{{ $participant['award'] ?: 'Place '.$participant['place'] }}</b></div>@endforeach</div></article>@endforeach</div>
+    @else<div class="portal-empty"><h3>Results will appear here</h3><p>Published placements are shared after competitions conclude.</p></div>@endif
 </section>
 
 <section class="portal-section portal-categories-section">
     <div class="portal-container"><div class="section-heading"><div><span class="portal-kicker">Find your interest</span><h2>Explore categories</h2></div></div>
         <div class="category-links">
             @foreach($categories as $category)
-                <a href="{{ route('portal.events', ['category' => $category->id]) }}"><span class="category-icon">✦</span><span><strong>{{ $category->event_type }}</strong><small>Browse category events</small></span><span class="category-arrow">↗</span></a>
+                <a href="{{ route('portal.events', ['category' => $category->id]) }}"><span><strong>{{ $category->event_type }}</strong><small>Browse category events</small></span><span class="category-arrow">↗</span></a>
             @endforeach
             @if($categories->isEmpty())<div class="portal-empty"><p>Categories will appear as events are published.</p></div>@endif
         </div>

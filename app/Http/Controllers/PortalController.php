@@ -312,7 +312,7 @@ class PortalController extends Controller
 
         if ($waterRocket) {
             $place = 0;
-            $rows = $rows->sortBy(fn ($row) => $row['average'] ?? INF)->values()->map(function ($row) use (&$place) {
+            $rows = $rows->sortByDesc(fn ($row) => $row['average'] ?? -INF)->values()->map(function ($row) use (&$place) {
                 if ($row['average'] !== null) {
                     $row['place'] = ++$place;
                 }

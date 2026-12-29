@@ -88,6 +88,36 @@
         margin-bottom: 22px;
     }
 
+    .certificate-summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+    }
+
+    .certificate-summary-item {
+        padding: 16px 18px;
+        border: 1px solid var(--score-border);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 5px 16px rgba(31, 63, 87, .05);
+    }
+
+    .certificate-summary-item span {
+        display: block;
+        color: #66788a;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .certificate-summary-item strong {
+        display: block;
+        margin-top: 3px;
+        color: var(--score-ink);
+        font-size: 26px;
+        line-height: 1.2;
+    }
+
     .winner-card {
         position: relative;
         width: 100%;
@@ -215,6 +245,31 @@
         border-bottom: 0;
     }
 
+    .certificate-status {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .certificate-status.is-issued {
+        color: #146c43;
+        background: #d1e7dd;
+    }
+
+    .certificate-status.is-pending {
+        color: #8a5700;
+        background: #fff0c2;
+    }
+
+    .certificate-status.is-unknown {
+        color: #5d6872;
+        background: #e9ecef;
+    }
+
     .scorecard-empty {
         padding: 42px 16px !important;
         color: #66788a;
@@ -227,6 +282,11 @@
 
         .scorecard-toolbar {
             margin-bottom: 22px;
+        }
+
+        .certificate-summary {
+            grid-template-columns: 1fr;
+            gap: 10px;
         }
 
         .scorecard-year {
@@ -267,8 +327,28 @@
     <header class="scorecard-heading">
         <div class="eyebrow"><i class='bx bx-award' aria-hidden="true"></i> Competition results</div>
         <h1>Art Competition</h1>
-        <h2>Score Card</h2>
+        <h2>Results &amp; Certificate Tracking</h2>
     </header>
+
+    @php
+        $issuedCertificates = $participants->filter(fn ($participant) => $participant->certificate_status === 'issued')->count();
+        $pendingCertificates = $participants->filter(fn ($participant) => $participant->certificate_status === 'not_issued')->count();
+        $unrecordedCertificates = $participants->count() - $issuedCertificates - $pendingCertificates;
+    @endphp
+    <section class="certificate-summary" aria-label="Certificate issue summary">
+        <div class="certificate-summary-item">
+            <span>Certificates issued</span>
+            <strong id="certificateIssuedCount">{{ $issuedCertificates }}</strong>
+        </div>
+        <div class="certificate-summary-item">
+            <span>Awaiting issue</span>
+            <strong id="certificatePendingCount">{{ $pendingCertificates }}</strong>
+        </div>
+        <div class="certificate-summary-item">
+            <span>Status not recorded</span>
+            <strong id="certificateUnrecordedCount">{{ $unrecordedCertificates }}</strong>
+        </div>
+    </section>
 
     <div class="row text-center podium-row">
         <div class="col-md-4 mb-3">
@@ -309,30 +389,72 @@
                 <thead>
                     <tr>
                         <th>Name</th>
+                        <th>Certificate Status</th>
                         <th>Place</th>
                         <th>Prize</th>
                         <th>Incharge</th>
                         <th>Year</th>
-                        <th>Certificate Status</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($participants as $participant)
                     <tr>
                         <td>{{ $participant->Name }}</td>
+                        @php
+                            $certificateStatus = strtolower((string) $participant->certificate_status);
+                        @endphp
+                        <td>
+                            <span class="certificate-status {{ $certificateStatus === 'issued' ? 'is-issued' : ($certificateStatus === 'not_issued' ? 'is-pending' : 'is-unknown') }}">
+                                {{ $certificateStatus === 'issued' ? 'Issued' : ($certificateStatus === 'not_issued' ? 'Not issued' : 'Not recorded') }}
+                            </span>
+                        </td>
                         <td>{{ $participant->Place }}</td>
                         <td>{{ $participant->Prize }}</td>
                         <td>{{ $participant->Incharge }}</td>
                         <td>{{ $participant->Year }}</td>
-                        <td>{{ $participant->certificate_status }}</td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-outline-primary edit-certificate-status"
+                                data-participant-id="{{ $participant->id }}" data-certificate-status="{{ $participant->certificate_status }}"
+                                aria-label="Edit certificate status">
+                                <i class="bx bx-edit" aria-hidden="true"></i> Edit
+                            </button>
+                        </td>
                     </tr>
                     @empty
                     <tr>
-                        <td class="scorecard-empty" colspan="6">No participants found for this year.</td>
+                        <td class="scorecard-empty" colspan="7">No participants found for this year.</td>
                     </tr>
                     @endforelse
                 </tbody>
             </table>
+        </div>
+    </div>
+
+    <div class="modal fade" id="certificateStatusModal" tabindex="-1" aria-labelledby="certificateStatusTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="certificateStatusForm">
+                    @csrf
+                    <input type="hidden" name="participant_id" id="certificateParticipantId">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="certificateStatusTitle">Edit certificate status</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <label for="certificateStatusSelect" class="form-label">Certificate status</label>
+                        <select name="certificate_status" id="certificateStatusSelect" class="form-select" required>
+                            <option value="" selected disabled>Choose a status</option>
+                            <option value="issued">Issued</option>
+                            <option value="not_issued">Not issued</option>
+                        </select>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="saveCertificateStatus">Save status</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
@@ -350,6 +472,86 @@
 @include('jQuery.competition_judges_jQ')
 <script>
     $(document).ready(function() {
+        function certificateBadge(status) {
+            if (status === 'issued') {
+                return '<span class="certificate-status is-issued">Issued</span>';
+            }
+            if (status === 'not_issued') {
+                return '<span class="certificate-status is-pending">Not issued</span>';
+            }
+            return '<span class="certificate-status is-unknown">Not recorded</span>';
+        }
+
+        function updateCertificateSummary(participants) {
+            let issued = 0;
+            let pending = 0;
+            let unrecorded = 0;
+
+            participants.forEach(function(p) {
+                if (p.certificate_status === 'issued') {
+                    issued++;
+                } else if (p.certificate_status === 'not_issued') {
+                    pending++;
+                } else {
+                    unrecorded++;
+                }
+            });
+
+            $('#certificateIssuedCount').text(issued);
+            $('#certificatePendingCount').text(pending);
+            $('#certificateUnrecordedCount').text(unrecorded);
+        }
+
+        function certificateEditButton(participantId, status) {
+            const safeId = Number(participantId);
+            const safeStatus = status === 'issued' || status === 'not_issued' ? status : '';
+            return `<button type="button" class="btn btn-sm btn-outline-primary edit-certificate-status"
+                data-participant-id="${safeId}" data-certificate-status="${safeStatus}"
+                aria-label="Edit certificate status">
+                <i class="bx bx-edit" aria-hidden="true"></i> Edit
+            </button>`;
+        }
+
+        $(document).on('click', '.edit-certificate-status', function() {
+            const status = $(this).data('certificate-status');
+            $('#certificateParticipantId').val($(this).data('participant-id'));
+            $('#certificateStatusSelect').val(
+                status === 'issued' || status === 'not_issued' ? status : ''
+            );
+            $('#certificateStatusModal').modal('show');
+        });
+
+        $('#certificateStatusForm').submit(function(event) {
+            event.preventDefault();
+            const saveButton = $('#saveCertificateStatus');
+            saveButton.prop('disabled', true).text('Saving...');
+
+            $.ajax({
+                url: "{{ route('scorecard2.certificate-status.update') }}",
+                method: 'POST',
+                data: new FormData(this),
+                contentType: false,
+                processData: false,
+                success: function(response) {
+                    if (response.success) {
+                        $('#certificateStatusModal').modal('hide');
+                        $('#yearFilter').trigger('change');
+                        alert(response.message);
+                    }
+                },
+                error: function(xhr) {
+                    const response = xhr.responseJSON || {};
+                    const validationMessage = response.errors
+                        ? Object.values(response.errors).flat()[0]
+                        : null;
+                    alert(response.message || validationMessage || 'Unable to update certificate status.');
+                },
+                complete: function() {
+                    saveButton.prop('disabled', false).text('Save status');
+                }
+            });
+        });
+
         $('#yearFilter').change(function() {
             let year = $(this).val();
             $('#judge-year-art_competition').val(year || @json($defaultYear)).trigger('change');
@@ -379,25 +581,28 @@
 
                     let tbody = '';
                     if (!data.participants || data.participants.length === 0) {
-                        tbody = '<tr><td class="scorecard-empty" colspan="6">No participants found for this year.</td></tr>';
+                        tbody = '<tr><td class="scorecard-empty" colspan="7">No participants found for this year.</td></tr>';
                     } else {
                         data.participants.forEach(function(p) {
                             tbody += `<tr>
                                 <td>${p.Name}</td>
+                                <td>${certificateBadge(p.certificate_status)}</td>
                                 <td>${p.Place}</td>
                                 <td>${p.Prize}</td>
                                 <td>${p.Incharge}</td>
                                 <td>${p.Year}</td>
-                                <td>${p.certificate_status}</td>
+                                <td>${certificateEditButton(p.id, p.certificate_status)}</td>
                             </tr>`;
                         });
                     }
+                    updateCertificateSummary(data.participants || []);
                     $('#participantsTable tbody').html(tbody);
                 },
                 error: function() {
                     alert('Failed to fetch data for the selected year.');
                 }
             });
+
         });
     });
 </script>

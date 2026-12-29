@@ -99,6 +99,23 @@ class ScoreCard1Controller extends Controller
         ]);
     }
 
+    public function updateCertificateStatus(Request $request)
+    {
+        $validated = $request->validate([
+            'participant_id' => 'required|integer',
+            'certificate_status' => 'required|in:issued,not_issued',
+        ]);
+
+        $participant = ScoreCard1::findOrFail($validated['participant_id']);
+        $participant->certificate_status = $validated['certificate_status'];
+        $participant->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Certificate status updated successfully.',
+        ]);
+    }
+
     /**
      * Show the form for creating a new resource.
      */

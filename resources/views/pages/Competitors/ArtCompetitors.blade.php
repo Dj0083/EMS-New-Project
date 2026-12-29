@@ -33,7 +33,7 @@ Student List
 {{-- Top Left Buttons --}}
 <div class="mb-3 d-flex justify-content-start gap-2 px-3">
     <a href="{{ route('scorecard2.index') }}" class="btn btn-primary">
-        <i class='bx bx-show'></i> View Scoreboard
+        <i class='bx bx-award' aria-hidden="true"></i> Results &amp; Certificates
     </a>
     <a href="{{ route('artcomcriteria.index') }}" class="btn btn-primary">
         <i class='bx bx-list-plus'></i> Add Criteria

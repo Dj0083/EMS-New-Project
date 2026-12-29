@@ -21,7 +21,7 @@ Student List
         <i class='bx bx-gift'></i> Prizes
     </a>
     <a href="{{ route('scorecard1.index') }}" class="btn btn-primary">
-        <i class='bx bx-show'></i> View Scoreboard
+        <i class='bx bx-award' aria-hidden="true"></i> Results &amp; Certificates
     </a>
     <a href="{{ route('artcomcriteria.index') }}" class="btn btn-primary">
         <i class='bx bx-list-plus'></i> Add Criteria

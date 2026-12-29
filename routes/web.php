@@ -249,6 +249,7 @@ Route::controller(ScoreCard1Controller::class)->group(function () {
     Route::post('/scorecard1/update', 'update')->name('scorecard1.update');
     Route::delete('/scorecard1/delete', 'destroy')->name('scorecard1.delete');
     Route::get('/scorecard1/filter', [ScoreCard1Controller::class, 'filterByYear'])->name('scorecard1.filter');
+    Route::post('/scorecard1/certificate-status', [ScoreCard1Controller::class, 'updateCertificateStatus'])->name('scorecard1.certificate-status.update');
 });
 
 //ScoreCard2
@@ -262,6 +263,7 @@ Route::controller(ScoreCard2Controller::class)->group(function () {
     Route::delete('/scorecard2/delete', 'destroy')->name('scorecard2.delete');
     // Scorecard2 filtered by year
     Route::get('/scorecard2/filter', [ScoreCard2Controller::class, 'filterByYear'])->name('scorecard2.filter');
+    Route::post('/scorecard2/certificate-status', [ScoreCard2Controller::class, 'updateCertificateStatus'])->name('scorecard2.certificate-status.update');
 });
 
 
